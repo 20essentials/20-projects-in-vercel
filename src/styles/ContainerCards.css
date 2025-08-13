@@ -1,0 +1,110 @@
+.container-cards {
+  width: 100%;
+  height: 100vh;
+  transform-style: preserve-3d;
+  display: flex;
+
+  @media (width <= 1111px) and (orientation: portrait) {
+    flex-direction: column;
+  }
+
+  .am-container {
+    width: 50%;
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+
+    @media (width <= 1111px) and (orientation: portrait) {
+      width: 100%;
+      height: 50vh;
+    }
+
+    &.container-right {
+      .container {
+        animation: move 12s linear alternate infinite;
+      }
+    }
+
+    &.container-left {
+      .container {
+        animation: move 12s linear alternate-reverse infinite;
+      }
+    }
+  }
+
+  .container {
+    position: relative;
+    width: 50%;
+
+    img {
+      object-fit: cover;
+    }
+
+    &,
+    .item,
+    img {
+      --size: 8.4635vmax;
+      --tr-z: 13.0208vmax;
+      width: var(--size);
+      height: var(--size);
+      transform-style: preserve-3d;
+      transform-origin: center;
+    }
+
+    .item,
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .item {
+      transform: rotateX(calc(var(--rot) * 36deg)) translateZ(var(--tr-z));
+
+      &:hover {
+        &::before {
+          background-color: #fff;
+          animation: circulin 0.3s linear forwards;
+        }
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0.651vmax;
+        height: 0.651vmax;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+      }
+    }
+  }
+}
+
+@keyframes move {
+  0% {
+    transform: rotate(45deg) rotateY(-45deg) perspective(65.1042vmax)
+      rotateX(0deg);
+  }
+  100% {
+    transform: rotate(-45deg) rotateY(45deg) perspective(65.1042vmax)
+      rotateX(360deg);
+  }
+}
+
+@keyframes circulin {
+  0% {
+    border-radius: 0%;
+    opacity: 0.3;
+    width: 0.651vmax;
+    height: 0.651vmax;
+  }
+  100% {
+    border-radius: 50%;
+    opacity: 0;
+    width: 19.5313vmax;
+    height: 19.5313vmax;
+  }
+}
