@@ -11,6 +11,12 @@
     transform: translateY(2.5vmax);
     animation: h3FadeIn 1s ease-out forwards;
     opacity: 0;
+    text-align: center;
+
+    @media (width <= 1111px) and (orientation: portrait) {
+      font-size: 3.5vmax;
+      zoom: 0.7;
+    }
 
     img {
       width: 3.6vmax;

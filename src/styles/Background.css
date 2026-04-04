@@ -1,10 +1,10 @@
 .background-effect {
   position: fixed;
-  top: 0;
+  inset: 0;
   height: 100vh;
   z-index: -3;
   width: 100%;
-  background-color: #0a0a0a;
+  background-color: #000;
   background-image: radial-gradient(
     ellipse 80% 80% at 50% -20%,
     rgba(120, 119, 198, 0.3),
